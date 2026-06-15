@@ -28,62 +28,31 @@ public class PacienteController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Paciente> buscar(@PathVariable Integer id) {
-        try {
-            Paciente paciente = pacienteService.findById(id);
-            if (paciente != null) {
-                return ResponseEntity.ok(paciente);
-            }
-            return ResponseEntity.notFound().build();
-        } catch (Exception e) {
-            return ResponseEntity.notFound().build();
-        }
+        Paciente paciente = pacienteService.findById(id);
+        return ResponseEntity.ok(paciente);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Paciente> actualizar(@PathVariable Integer id, @RequestBody Paciente paciente) {
-        try {
-            Paciente pac = pacienteService.findById(id);
-            if (pac != null) {
-                pac.setRun(paciente.getRun());
-                pac.setNombre(paciente.getNombre());
-                pac.setApellidos(paciente.getApellidos());
-                pac.setFechaNacimiento(paciente.getFechaNacimiento());
-                pac.setCorreo(paciente.getCorreo());
-                pac.setTipoUsuario(paciente.getTipoUsuario());
-                pacienteService.save(pac);
-                return ResponseEntity.ok(pac);
-            }
-            return ResponseEntity.notFound().build();
-        } catch (Exception e) {
-            return ResponseEntity.notFound().build();
-        }
+    public ResponseEntity<Paciente> actualizar(@PathVariable Integer id, @Valid @RequestBody PacienteRequest request) {
+        Paciente actualizado = pacienteService.update(id, request);
+        return ResponseEntity.ok(actualizado);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminar(@PathVariable Integer id) {
-        try {
-            pacienteService.delete(id);
-            return ResponseEntity.noContent().build();
-        } catch (Exception e) {
-            return ResponseEntity.notFound().build();
-        }
+        pacienteService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}/historial")
     public ResponseEntity<Paciente> historialCompletoPaciente(@PathVariable Integer id) {
         Paciente paciente = pacienteService.findById(id);
-        if (paciente != null) {
-            return ResponseEntity.ok(paciente);
-        }
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(paciente);
     }
 
     @PostMapping
     public ResponseEntity<Paciente> crear(@Valid @RequestBody PacienteRequest request) {
-        Paciente paciente = new Paciente();
-        paciente.setNombre(request.getNombreCompleto());
-        paciente.setRun(request.getRun());
-        Paciente creado = pacienteService.save(paciente);
+        Paciente creado = pacienteService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(creado);
     }
 }

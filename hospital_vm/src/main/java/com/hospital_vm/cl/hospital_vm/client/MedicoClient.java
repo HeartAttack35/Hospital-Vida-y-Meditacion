@@ -5,7 +5,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(name = "medicos", url = "http://localhost:8081/api/v1/medicos")
+@FeignClient(name = "medicos", url = "${medicos.service.url}")
 public interface MedicoClient {
     @GetMapping("{id}")
     MedicoDTO getById(@PathVariable("id") Integer id);

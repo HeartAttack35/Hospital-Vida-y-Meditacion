@@ -2,6 +2,7 @@ package com.hospital_vm.cl.hospital_vm.controller;
 
 import com.hospital_vm.cl.hospital_vm.model.TipoUsuario;
 import com.hospital_vm.cl.hospital_vm.service.TipoUsuarioService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,44 +24,25 @@ public class TipoUsuarioController {
     }
 
     @PostMapping
-    public ResponseEntity<TipoUsuario> guardar(@RequestBody TipoUsuario tipoUsuario) {
+    public ResponseEntity<TipoUsuario> guardar(@Valid @RequestBody TipoUsuario tipoUsuario) {
         TipoUsuario t = tipoService.save(tipoUsuario);
         return ResponseEntity.status(HttpStatus.CREATED).body(t);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<TipoUsuario> buscar(@PathVariable Integer id) {
-        try {
-            TipoUsuario t = tipoService.findById(id);
-            if (t != null) return ResponseEntity.ok(t);
-            return ResponseEntity.notFound().build();
-        } catch (Exception e) {
-            return ResponseEntity.notFound().build();
-        }
+        return ResponseEntity.ok(tipoService.findById(id));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TipoUsuario> actualizar(@PathVariable Integer id, @RequestBody TipoUsuario tipoUsuario) {
-        try {
-            TipoUsuario t = tipoService.findById(id);
-            if (t != null) {
-                t.setNombre(tipoUsuario.getNombre());
-                tipoService.save(t);
-                return ResponseEntity.ok(t);
-            }
-            return ResponseEntity.notFound().build();
-        } catch (Exception e) {
-            return ResponseEntity.notFound().build();
-        }
+    public ResponseEntity<TipoUsuario> actualizar(@PathVariable Integer id, @Valid @RequestBody TipoUsuario tipoUsuario) {
+        TipoUsuario actualizado = tipoService.update(id, tipoUsuario);
+        return ResponseEntity.ok(actualizado);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminar(@PathVariable Integer id) {
-        try {
-            tipoService.delete(id);
-            return ResponseEntity.noContent().build();
-        } catch (Exception e) {
-            return ResponseEntity.notFound().build();
-        }
+        tipoService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }
