@@ -1,0 +1,28 @@
+services:
+    # BDD 1: HOSPITAL (Atenciones y pacientes)
+    mysql-hospital:
+        image: mysql:5.7
+        container_name: hospital_db
+        environment:
+            MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+            MYSQL_DATABASE: 'db_hospital_vm'
+        ports:
+        -   "3306:3306"
+        volumes:
+        -   hospital_data:/var/lib/mysql
+
+    # BDD 2: MÉDICOS (Microservicio nuevo)
+    mysql-medicos:
+        image: mysql:5.7
+        container_name: medicos_db
+        environment:
+            MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+            MYSQL_DATABASE: 'db_hospital_vm'
+        ports:
+        -   "3307:3307"
+        volumes:
+        -   medicos_data:/var/lib/mysql
+
+volumes:
+    hospital_data:
+    medicos_data:
