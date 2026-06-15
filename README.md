@@ -4,7 +4,7 @@
 Este proyecto es una solución integral basada en arquitectura de microservicios para la gestión de un recinto médico (Hospital VM). El sistema está diseñado bajo el patrón CSR (Controller-Service-Repository) y divide sus responsabilidades en distintos microservicios independientes, garantizando alta cohesión y bajo acoplamiento. La infraestructura está contenerizada con Docker para asegurar un entorno de desarrollo predecible y replicable.
 
 ## Estudiante
-* **Rodrigo Mella Rojas** - *Desarrollador FullStack (Trabajo Individual)*
+* **Rodrigo Mella Rojas**
 
 ## Funcionalidades Implementadas
 A lo largo del desarrollo, se han integrado las siguientes características técnicas y de negocio:
